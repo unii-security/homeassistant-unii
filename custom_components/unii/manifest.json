@@ -22,7 +22,7 @@
     "unii"
   ],
   "requirements": [
-    "unii==1.0.2rc1"
+    "unii==1.0.2"
   ],
-  "version": "1.0.3rc1"
+  "version": "1.0.3"
 }
