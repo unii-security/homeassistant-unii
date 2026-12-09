@@ -14,7 +14,7 @@ from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.entity import EntityCategory
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
-from homeassistant.helpers.typing import UNDEFINED
+from homeassistant.helpers.typing import Undefined
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 from unii import UNiiCommand, UNiiInputState, UNiiInputStatusRecord
 
@@ -87,7 +87,7 @@ class UNiiBinarySensor(CoordinatorEntity, BinarySensorEntity):
 
         self._attr_device_info = coordinator.device_info
         self._attr_unique_id = f"{config_entry_id}-{entity_description.key}"
-        if entity_description.name not in [UNDEFINED, None]:
+        if entity_description.name not in [Undefined, None]:
             self._attr_name = entity_description.name
 
         self.entity_description = entity_description

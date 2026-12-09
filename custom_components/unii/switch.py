@@ -13,7 +13,7 @@ from homeassistant.components.switch import (
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
-from homeassistant.helpers.typing import UNDEFINED
+from homeassistant.helpers.typing import Undefined
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 from unii import (
     UNiiCommand,
@@ -141,7 +141,7 @@ class UNiiSwitch(CoordinatorEntity, SwitchEntity):
 
         self._attr_device_info = coordinator.device_info
         self._attr_unique_id = f"{config_entry_id}-{entity_description.key}"
-        # if entity_description.name not in [UNDEFINED, None]:
+        # if entity_description.name not in [Undefined, None]:
         #     self._attr_name = entity_description.name
 
         self.entity_description = entity_description
@@ -201,7 +201,7 @@ class UNiiBypassInputSwitch(UNiiSwitch):
         self.input_number = input_number
         self._attr_extra_state_attributes = {"input_number": input_number}
         self._attr_translation_placeholders = {"input_number": input_number}
-        if entity_description.name not in [UNDEFINED, None]:
+        if entity_description.name not in [Undefined, None]:
             self._attr_translation_key += "_name"
             self._attr_translation_placeholders = {
                 "input_name": entity_description.name
@@ -334,7 +334,7 @@ class UNiiArmSectionSwitch(UNiiSwitch):
         self.section_number = section_number
         self._attr_extra_state_attributes = {"section_number": section_number}
         self._attr_translation_placeholders = {"section_number": section_number}
-        if entity_description.name not in [UNDEFINED, None]:
+        if entity_description.name not in [Undefined, None]:
             self._attr_translation_key += "_name"
             self._attr_translation_placeholders = {
                 "section_name": entity_description.name
